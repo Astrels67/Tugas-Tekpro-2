@@ -1,17 +1,12 @@
-# E-Voting System for the BEM Chairman Election
-# Simple console program: lists, functions, if/elif/else, for, while, break, continue.
 
 PIN = "bem2026"
 
-# ---------- DATA (the lists required by the task) ----------
-# candidates: [number, candidate_pair, votes]
 candidates = [
     [1, "Andi - Rina", 0],
     [2, "Budi - Sari", 0],
     [3, "Citra - Dodi", 0],
 ]
 
-# voters: [npm, name, faculty, has_voted]
 voters = [
     ["2531001", "Ahmad", "Ilmu Komputer", False],
     ["2531002", "Bella", "Ilmu Komputer", False],
@@ -27,12 +22,10 @@ voters = [
 
 faculties = ["Ilmu Komputer", "Ekonomi", "Hukum"]
 
-# vote_log: [order_no, faculty, choice]  (NO npm, so the vote stays secret)
 vote_log = []
 
-# Election state (changed by functions using the word "global")
-status = "Belum Dibuka"   # Belum Dibuka / Dibuka / Ditutup
-round_number = 1          # 1 = first round, 2 = second round
+status = "Belum Dibuka"  
+round_number = 1         
 
 
 # ---------- INPUT HELPERS ----------
@@ -40,14 +33,14 @@ def get_number(prompt, low, high):
     """Keep asking until the user types a whole number between low and high."""
     while True:
         text = input(prompt).strip()
-        if not text.isdigit():          # letters, empty, negatives -> not OK
+        if not text.isdigit():          
             print("Input harus angka.")
-            continue                    # skip the rest, ask again
+            continue                   
         number = int(text)
         if number < low or number > high:
             print(f"Masukkan angka {low}-{high}.")
             continue
-        return number                   # valid, leave the loop and the function
+        return number                
 
 
 def find_voter(npm):
@@ -58,7 +51,7 @@ def find_voter(npm):
     return None
 
 
-# ---------- SCREENS ----------
+
 def show_menu():
     print(f"\n=== E-VOTING KETUA BEM [{status}] ===")
     print("1. Lihat pasangan calon")
@@ -73,7 +66,7 @@ def show_candidates():
         print(f"{c[0]}. {c[1]}")
 
 
-# ---------- VOTING ----------
+
 def vote():
     if status != "Dibuka":
         print(f"Pemilihan {status.lower()}.")
@@ -90,7 +83,7 @@ def vote():
     show_candidates()
     choice = get_number("Pilih nomor calon (0 = abstain): ", 0, len(candidates))
 
-    # Confirmation: keep asking until the answer is y or n
+
     while True:
         answer = input("Yakin? (y/n): ").strip().lower()
         if answer == "y" or answer == "n":
@@ -107,15 +100,15 @@ def vote():
 
 def record_vote(voter, choice):
     """Save one vote. The log gets the faculty and choice, never the NPM."""
-    voter[3] = True                                  # this voter can't vote again
-    if choice != 0:                                  # 0 = abstain, no candidate gets it
+    voter[3] = True                                 
+    if choice != 0:                                 
         for c in candidates:
             if c[0] == choice:
                 c[2] = c[2] + 1
     vote_log.append([len(vote_log) + 1, voter[2], choice])
 
 
-# ---------- COMMITTEE MENU ----------
+
 def check_pin():
     """Allow up to 3 tries. Return True if the PIN is correct."""
     for attempt in range(3):
@@ -176,11 +169,11 @@ def start_round_two():
     if result != "runoff":
         print("Putaran kedua tidak diperlukan.")
         return
-    candidates = top_two              # keep only the 2 best candidates
+    candidates = top_two             
     for c in candidates:
-        c[2] = 0                      # reset votes
+        c[2] = 0                    
     for voter in voters:
-        voter[3] = False              # everyone may vote again
+        voter[3] = False        
     vote_log.clear()
     round_number = 2
     status = "Belum Dibuka"
@@ -206,7 +199,7 @@ def add_voter():
     print(f"Pemilih {name} ditambahkan.")
 
 
-# ---------- RESULTS ----------
+
 def count_valid_votes():
     total = 0
     for c in candidates:
@@ -230,7 +223,7 @@ def decide_result():
     if valid == 0:
         return "empty", None
     for c in candidates:
-        if c[2] * 2 > valid:            # more than 50% of valid votes
+        if c[2] * 2 > valid:
             return "winner", c
     if round_number == 2:
         return "tie", None
@@ -240,7 +233,7 @@ def decide_result():
 def show_bar_chart(valid):
     for c in candidates:
         bar = ""
-        for i in range(c[2]):           # one '#' for each vote
+        for i in range(c[2]):     
             bar = bar + "#"
         percent = c[2] / valid * 100 if valid > 0 else 0
         print(f"{c[0]} {c[1]} {bar} {c[2]} ({percent:.2f}%)")
@@ -265,7 +258,7 @@ def show_participation():
                 if voter[3]:
                     f_voted = f_voted + 1
         if f_total == 0:
-            continue                    # skip faculties with no voters
+            continue                 
         print(f"  {faculty} {f_voted}/{f_total} ({f_voted / f_total * 100:.2f}%)")
 
 
@@ -295,7 +288,7 @@ def show_results():
         print("Hasil seri, keputusan diserahkan ke panitia")
 
 
-# ---------- MAIN ----------
+
 def main():
     while True:
         show_menu()
