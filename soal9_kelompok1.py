@@ -1,3 +1,9 @@
+# Anggota:
+# 1. Fabio Wisrenn (2631188)
+# 2. Kendri (2631203)
+# 3. Melvina Ciendy (2631201)
+# 4. Victor (2631186)
+# 5. Valen (2631202)
 
 PIN = "bem2026"
 
